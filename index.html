@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para meu amorzinho ❤️</title>
+  <!-- Fonte Daun Penh -->
+  <link href="https://fonts.googleapis.com/css2?family=Daun+Penh&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Daun Penh', cursive;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      color: #000;
+      overflow: hidden;
+      height: 100vh;
+      position: relative;
+    }
+
+    header h1 {
+      position: absolute;
+      top: 20px;
+      width: 100%;
+      text-align: center;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      margin: 0;
+      z-index: 2;
+    }
+
+    #foto {
+      display: none;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #fff;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      opacity: 0;
+      transition: opacity 1.5s ease, transform 1s ease;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 15px;
+      padding: 15px 25px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: #000;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 1);
+    }
+
+    .mensagem {
+      margin-top: 15px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #000;
+      display: none;
+    }
+
+    .frase-rodape {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      text-align: center;
+      font-size: 1.3rem;
+      font-family: 'Daun Penh', cursive;
+      color: #000;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      gap: 20px;
+      z-index: 1;
+    }
+
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: red;
+      transform: rotate(45deg);
+      animation-name: float;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    .heart::before, .heart::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -5px; left: 0; }
+    .heart::after { left: -5px; top: 0; }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(45deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Música -->
+  <audio id="musica" src="I Love (Kanon Jar).mp3" loop></audio>
+
+  <header>
+    <h1>Oi meu amorzinho, testando aqui beleza? te amooooooo ❤️</h1>
+  </header>
+
+  <div class="container">
+    <img id="foto" src="é no fi.jpg" alt="Nós dois">
+    <div class="card" id="botaoFoto">Clique aqui se estiver com saudades de eu</div>
+    <div class="mensagem" id="mensagemFoto">Ja ja estamos juntinhos minha ratinha!! te amo</div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <div class="frase-rodape">Se gostou manda o peitinho</div>
+
+  <script>
+    const botao = document.getElementById('botaoFoto');
+    const foto = document.getElementById('foto');
+    const mensagem = document.getElementById('mensagemFoto');
+    const musica = document.getElementById('musica');
+
+    botao.addEventListener('click', () => {
+      // Tocar música ao clicar no botão
+      musica.play().catch(() => console.log("Não foi possível tocar a música"));
+
+      // Mostrar foto
+      foto.style.position = 'fixed';
+      foto.style.top = '50%';
+      foto.style.left = '50%';
+      foto.style.transform = 'translate(-50%, -50%)';
+      foto.style.display = 'block';
+      setTimeout(() => { foto.style.opacity = 1; }, 50);
+
+      // Mostrar mensagem
+      mensagem.style.position = 'fixed';
+      mensagem.style.top = 'calc(50% + 130px)';
+      mensagem.style.left = '50%';
+      mensagem.style.transform = 'translateX(-50%)';
+      mensagem.style.display = 'block';
+
+      botao.style.display = 'none';
+    });
+
+    // Corações
+    const heartsContainer = document.getElementById('hearts');
+    const numHearts = 50;
+    for (let i = 0; i < numHearts; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      resetHeart(heart);
+      heartsContainer.appendChild(heart);
+    }
+
+    function resetHeart(heart) {
+      const size = 5 + Math.random() * 10;
+      heart.style.width = size + 'px';
+      heart.style.height = size + 'px';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.top = -20 - Math.random() * 100 + 'px';
+      const duration = 3 + Math.random() * 3;
+      heart.style.animationDuration = duration + 's';
+      heart.style.animationDelay = Math.random() * 5 + 's';
+      heart.addEventListener('animationiteration', () => {
+        resetHeart(heart);
+      });
+    }
+  </script>
+</body>
+</html>
